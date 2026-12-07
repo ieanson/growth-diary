@@ -24,17 +24,25 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v4
 
+      - name: 读取快照配置
+        id: snap
+        run: |
+          echo "url=$(sed -n '1p' snapshot.txt)" >> "$GITHUB_OUTPUT"
+          echo "ver=$(sed -n '2p' snapshot.txt)" >> "$GITHUB_OUTPUT"
+          cat snapshot.txt
+
       - name: 准备入口页
         id: prep
         run: |
           set -e
-          if [ -f index.html ]; then
-            echo "仓库内已有 index.html，直接使用"
+          if [ -f index.html ] && [ -f .deployed-version ] && [ "$(cat .deployed-version)" = "${{ steps.snap.outputs.ver }}" ]; then
+            echo "已是最新快照 ${{ steps.snap.outputs.ver }}，跳过下载"
             echo "bootstrapped=0" >> "$GITHUB_OUTPUT"
           else
-            echo "首次构建：从发布快照获取页面"
-            curl -L --fail --retry 3 --max-time 90 "https://aka.doubaocdn.com/s/rtqVKarVnF" -o raw.html
+            echo "从快照拉取页面：${{ steps.snap.outputs.ver }}"
+            curl -L --fail --retry 3 --max-time 90 "${{ steps.snap.outputs.url }}" -o raw.html
             python3 scripts/bootstrap.py raw.html index.html
+            echo "${{ steps.snap.outputs.ver }}" > .deployed-version
             echo "bootstrapped=1" >> "$GITHUB_OUTPUT"
           fi
           ls -l index.html
@@ -44,7 +52,7 @@ jobs:
         run: |
           git config user.name "growth-diary-bot"
           git config user.email "growth-diary-bot@users.noreply.github.com"
-          git add index.html
+          git add index.html .deployed-version
           git commit -m "chore: 从发布快照生成 index.html"
           git push
 
