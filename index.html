@@ -533,6 +533,9 @@ a { color: inherit; }
 .pet-preview span { font-size: 11px; color: var(--ink-3); margin-left: 4px; }
 .pet-badge .pet-ico { margin-right: 2px; }
 .stage .pet-ico { margin: 0 auto; }
+.pet-ico.nav { width: 26px; height: 26px; }
+.nav-ico:has(.pet-ico) { width: 26px; }
+.nav-ico .pet-ico img, .nav-ico .pet-ico svg { transform: scale(1.18); }
 
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -552,7 +555,7 @@ a { color: inherit; }
     <main class="main">
       <header class="topbar" id="topbar"></header>
       <div class="view" id="view"></div>
-      <footer class="foot">成长日记 · 大班版 v1.3 · 离线可用，数据存本机浏览器</footer>
+      <footer class="foot">成长日记 · 大班版 v1.4 · 离线可用，数据存本机浏览器</footer>
     </main>
   </div>
 
@@ -1064,10 +1067,15 @@ window.APP_PETS = {
   ];
 
   function renderNav() {
-    $("#nav").innerHTML = NAV.map((n) =>
-      `<button class="nav-item ${view === n.id ? "active" : ""}" data-act="go" data-view="${n.id}">
-        <span class="nav-ico">${n.icon}</span><span class="nav-label">${n.label}</span>
-      </button>`).join("");
+    const petIdx = stageOf(state.pet.growth);
+    // 导航图标：阶段早期用辨识度最高的形象，长大后再跟着宠物一起变
+    const navPet = petPack() === "ultra" ? (petIdx === 0 ? 1 : petIdx) : (petIdx >= 2 ? petIdx : 4);
+    $("#nav").innerHTML = NAV.map((n) => {
+      const ico = n.id === "pet" ? petIcon(navPet, "nav") : n.icon;
+      return `<button class="nav-item ${view === n.id ? "active" : ""}" data-act="go" data-view="${n.id}">
+        <span class="nav-ico">${ico}</span><span class="nav-label">${n.label}</span>
+      </button>`;
+    }).join("");
   }
 
   function renderPetBadge() {
