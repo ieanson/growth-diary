@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f7f4" />
+  <title>成长日记 · 大班版</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>" />
+  <style>
+/* 成长日记 · 大班版 —— 样式 */
+:root {
+  --bg: #f2f6f2;
+  --bg-2: #eaf3ee;
+  --card: #ffffff;
+  --ink: #1f3330;
+  --ink-2: #5b6f6a;
+  --ink-3: #93a5a0;
+  --line: #e3ece7;
+  --teal: #34b3a0;
+  --teal-deep: #1d8f80;
+  --teal-soft: #e6f6f2;
+  --amber: #f6b23c;
+  --pink: #f472b6;
+  --danger: #e2685f;
+  --shadow: 0 10px 30px rgba(25, 70, 60, 0.08);
+  --shadow-sm: 0 4px 14px rgba(25, 70, 60, 0.06);
+  --r-lg: 24px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --sidebar: 232px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(1200px 700px at 8% 0%, #eaf6ef 0%, transparent 55%),
+              radial-gradient(900px 600px at 100% 10%, #f5f1ff 0%, transparent 45%),
+              var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+a { color: inherit; }
+
+/* ---------- 布局 ---------- */
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: var(--sidebar); flex: 0 0 var(--sidebar);
+  position: sticky; top: 0; height: 100vh;
+  padding: 22px 16px 16px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 10px; }
+.sb-ico { font-size: 26px; }
+.side-brand b { display: block; font-size: 17px; letter-spacing: .5px; }
+.side-brand i { font-style: normal; font-size: 11px; color: var(--ink-3); }
+.nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; padding-bottom: 8px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  font-size: 14px; color: var(--ink-2); text-align: left;
+  transition: background .18s, color .18s, transform .18s;
+}
+.nav-item:hover { background: #f0f7f4; color: var(--ink); }
+.nav-item.active { background: var(--teal); color: #fff; box-shadow: 0 6px 16px rgba(52,179,160,.28); }
+.nav-ico { font-size: 17px; width: 22px; text-align: center; }
+.side-foot { margin-top: auto; font-size: 11px; color: var(--ink-3); line-height: 1.7; padding: 10px 10px 4px; border-top: 1px dashed var(--line); }
+.side-foot span { color: #b6c4c0; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 40px; max-width: 1180px; margin: 0 auto; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 14px 0 12px;
+  background: linear-gradient(180deg, var(--bg) 55%, rgba(242,246,242,0));
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-dot { font-size: 22px; }
+.brand b { display: block; font-size: 15px; }
+.brand i { font-style: normal; font-size: 11px; color: var(--ink-3); }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.pet-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px 5px 6px; box-shadow: var(--shadow-sm);
+}
+.pet-emoji { font-size: 20px; }
+.pet-text { display: flex; flex-direction: column; line-height: 1.15; }
+.pet-text b { font-size: 12px; }
+.pet-text i { font-style: normal; font-size: 10px; color: var(--ink-3); }
+.ghost-btn { width: 38px; height: 38px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 16px; }
+
+.view { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
+.foot { text-align: center; font-size: 11px; color: var(--ink-3); padding: 28px 0 8px; }
+
+/* ---------- 首页 ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: var(--r-lg); padding: 22px 24px 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f1faf6 60%, #eef6ff 100%);
+  border: 1px solid #e0efe9; box-shadow: var(--shadow);
+}
+.hero::after {
+  content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -80px;
+  background: radial-gradient(circle, rgba(52,179,160,.14), transparent 70%);
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hero-date { font-size: 12px; color: var(--ink-3); letter-spacing: .5px; }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.hero-title { font-size: clamp(20px, 2.4vw, 27px); margin: 12px 0 14px; letter-spacing: .3px; }
+.hero-bar { display: flex; align-items: center; gap: 12px; }
+.bar { flex: 1; height: 10px; background: #e4efe9; border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #59c9b6, #34b3a0); transition: width .5s ease; }
+.hero-prog { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.hero-streak { margin-top: 10px; font-size: 12px; color: var(--teal-deep); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.module-card {
+  background: var(--card); border-radius: var(--r-md); padding: 16px 16px 14px;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 10px;
+  border-top: 4px solid var(--mc);
+  transition: transform .2s, box-shadow .2s;
+}
+.module-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.mc-head { display: flex; align-items: flex-start; gap: 10px; }
+.mc-ico { font-size: 22px; }
+.mc-title { flex: 1; min-width: 0; }
+.mc-title b { display: block; font-size: 15px; }
+.mc-title i { font-style: normal; font-size: 11px; color: var(--ink-3); display: block; margin-top: 3px; line-height: 1.4; }
+.mc-prog { font-size: 12px; color: var(--mc); font-weight: 700; background: #f7fbf9; padding: 3px 8px; border-radius: 99px; }
+.mc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; padding: 5px 9px; border-radius: 99px;
+  background: #f6f9f7; color: var(--ink-2); border: 1px solid #e6efea;
+  transition: all .16s;
+}
+.chip:hover { background: #edf6f2; }
+.chip.on { background: var(--teal-soft); color: var(--teal-deep); border-color: #c6ebe2; }
+.chip-dot {
+  width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #cfded8;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: #fff;
+}
+.chip.on .chip-dot { background: var(--teal); border-color: var(--teal); }
+.mc-go { margin-top: auto; text-align: left; font-size: 12px; color: var(--mc); font-weight: 600; }
+
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.quick-card {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.quick-card:hover { box-shadow: var(--shadow); }
+.q-ico { font-size: 26px; }
+.quick-card div { flex: 1; min-width: 0; }
+.quick-card b { display: block; font-size: 14px; }
+.quick-card i { font-style: normal; font-size: 11px; color: var(--ink-3); display: block; margin-top: 3px; }
+.q-arrow { font-size: 12px; color: var(--teal-deep); white-space: nowrap; }
+
+.howto {
+  background: #fff; border: 1px dashed #cfe6dd; border-radius: var(--r-md);
+  padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px 18px;
+  font-size: 12px; color: var(--ink-2);
+}
+.howto b { color: var(--teal-deep); }
+
+/* ---------- 页面头 ---------- */
+.page-head {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 16px 20px; box-shadow: var(--shadow-sm);
+  border-left: 5px solid var(--mc);
+}
+.ph-ico { font-size: 28px; }
+.ph-text { flex: 1; min-width: 180px; }
+.ph-text b { font-size: 18px; }
+.ph-text i { font-style: normal; display: block; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.ph-right { display: flex; gap: 10px; align-items: center; }
+.ph-prog { font-size: 13px; font-weight: 700; color: var(--mc); background: #f7fbfa; padding: 4px 10px; border-radius: 99px; }
+.ph-streak { font-size: 12px; color: var(--ink-2); background: #fff7ec; padding: 4px 10px; border-radius: 99px; }
+
+/* ---------- 任务 ---------- */
+.tasks { display: flex; flex-direction: column; gap: 12px; }
+.task {
+  display: flex; align-items: center; gap: 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.task.done { background: #f8fdfb; border-color: #d8efe7; }
+.task-main { flex: 1; min-width: 0; }
+.task-title { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.task.done .task-title::after { content: "已完成"; font-size: 10px; font-weight: 400; color: var(--teal-deep); background: var(--teal-soft); padding: 2px 8px; border-radius: 99px; }
+.task-desc { margin: 4px 0 8px; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.task-rewards { display: flex; gap: 6px; flex-wrap: wrap; }
+.rw-p, .rw-f, .rw-t { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #fff6e9; color: #a9762a; }
+.rw-f { background: #eef7ff; color: #2b6ea8; }
+.rw-t { background: #f2f0ff; color: #6250b5; }
+.btn-do {
+  padding: 10px 18px; border-radius: 999px; background: var(--teal); color: #fff;
+  font-size: 13px; font-weight: 600; box-shadow: 0 6px 16px rgba(52,179,160,.28);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-do:hover { transform: translateY(-1px); }
+.btn-do:disabled { background: #d9e4e0; color: #8fa19c; box-shadow: none; cursor: not-allowed; }
+.btn-undo { font-size: 12px; color: var(--ink-3); border: 1px dashed #d6e3de; padding: 8px 14px; border-radius: 99px; }
+.btn-undo:hover { color: var(--danger); border-color: #f0c8c4; }
+.btn-add { align-self: flex-start; font-size: 12px; color: var(--ink-3); border: 1px dashed #cfe0d9; padding: 9px 16px; border-radius: 99px; }
+.btn-add:hover { color: var(--teal-deep); border-color: #a9d8ca; }
+.btn-soft {
+  background: #fff; border: 1px solid var(--line); border-radius: 99px;
+  padding: 9px 16px; font-size: 12px; color: var(--ink-2);
+}
+.btn-soft:hover { background: #f6fbf9; }
+.btn-soft.small { padding: 6px 12px; font-size: 11px; }
+.btn-soft.danger { color: var(--danger); border-color: #f2d6d2; }
+.btn-tiny { font-size: 11px; padding: 5px 10px; border-radius: 99px; background: var(--teal-soft); color: var(--teal-deep); margin-left: 6px; }
+.btn-tiny.ghost { background: #fff; border: 1px solid var(--line); color: var(--ink-3); }
+
+/* ---------- 识字 ---------- */
+.char-panel {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: linear-gradient(120deg, #f7f3ff, #fff);
+  border: 1px solid #ebe3ff; border-radius: var(--r-md); padding: 14px 18px;
+}
+.cp-stat { display: flex; flex-direction: column; }
+.cp-stat b { font-size: 22px; color: #7c5cd6; }
+.cp-stat span { font-size: 11px; color: var(--ink-3); }
+.char-panel .btn-soft { margin-left: auto; }
+
+/* ---------- 书架 ---------- */
+.shelf { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.shelf-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.shelf-head b { font-size: 15px; }
+.shelf-head span { font-size: 11px; color: var(--ink-3); }
+.shelf-head .btn-soft { margin-left: auto; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
+.book { background: #fafdfb; border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; }
+.book-cover { height: 64px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: var(--bc); margin-bottom: 8px; }
+.book b { font-size: 12px; display: block; line-height: 1.35; }
+.book-status { font-size: 10px; color: var(--teal-deep); background: var(--teal-soft); padding: 2px 8px; border-radius: 99px; display: inline-block; margin-top: 6px; }
+.book-status.reading { color: #a9762a; background: #fff6e9; }
+.logs { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.logs b { font-size: 12px; color: var(--ink-2); }
+.log-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; color: var(--ink-2);
+  padding: 7px 0; border-bottom: 1px dashed #eef4f1;
+}
+.log-row span { flex: 1; min-width: 0; }
+.log-row i { font-style: normal; color: var(--ink-3); }
+.log-row em { font-style: normal; color: var(--ink-3); font-size: 11px; }
+.log-row.wide { flex-wrap: wrap; }
+.tag { font-style: normal; font-size: 10px; padding: 2px 8px; border-radius: 99px; }
+.tag.pending { background: #fff4e5; color: #b07820; }
+.tag.done { background: var(--teal-soft); color: var(--teal-deep); }
+.empty { font-size: 12px; color: var(--ink-3); padding: 14px 0; }
+
+/* ---------- 宠物 ---------- */
+.pet-hero {
+  text-align: center; background:
+    radial-gradient(400px 200px at 50% -20%, #fff0f8, transparent),
+    linear-gradient(180deg, #fff, #fbfdff);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 26px 20px 20px; box-shadow: var(--shadow);
+}
+.pet-stage {
+  font-size: clamp(72px, 12vw, 110px); line-height: 1;
+  filter: drop-shadow(0 10px 18px rgba(244,114,182,.2));
+  animation: floaty 4s ease-in-out infinite;
+}
+.pet-stage.shiny { filter: drop-shadow(0 0 22px rgba(255,196,80,.55)); }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.pet-hero h2 { margin: 8px 0 4px; font-size: 22px; }
+.pet-hero h2 small { font-size: 12px; color: var(--ink-3); font-weight: 400; margin-left: 6px; }
+.pet-desc { font-size: 12px; color: var(--ink-3); margin: 0 0 14px; }
+.grow-bar { max-width: 520px; margin: 0 auto; height: 12px; background: #f1e9ef; border-radius: 99px; overflow: hidden; }
+.grow-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f9a8d4, #f472b6); border-radius: 99px; transition: width .5s; }
+.grow-meta { font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.feed-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.feed-btn { padding: 9px 16px; border-radius: 99px; background: #fff; border: 1px solid #f3d9e6; font-size: 12px; color: #b04e7c; }
+.feed-btn:hover { background: #fff6fa; }
+.feed-btn.all { background: var(--pink); color: #fff; border-color: var(--pink); box-shadow: 0 6px 16px rgba(244,114,182,.3); }
+.feed-btn.all:disabled { background: #eceff1; color: #a7b3b0; border-color: #e2e8e6; box-shadow: none; cursor: not-allowed; }
+.feed-note { font-size: 11px; color: var(--ink-3); margin-top: 10px; }
+.stage-gallery, .feed-log, .redeem-log, .chart-card, .mini-card, .data-card, .form-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 16px 18px; box-shadow: var(--shadow-sm);
+}
+.stage-gallery > b, .feed-log > b, .redeem-log > b, .data-card > b, .form-card > b, .chart-card header b { font-size: 14px; }
+.stage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+.stage {
+  border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; text-align: center;
+  background: #fbfdfc; position: relative;
+}
+.stage.past { opacity: .55; }
+.stage.cur { border-color: #f7b7d3; background: #fff8fb; box-shadow: 0 6px 18px rgba(244,114,182,.14); }
+.stage-emoji { font-size: 26px; display: block; }
+.stage b { display: block; font-size: 12px; margin-top: 4px; }
+.stage i { font-style: normal; font-size: 10px; color: var(--ink-3); }
+.stage em { font-style: normal; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 10px; background: var(--pink); color: #fff; padding: 1px 8px; border-radius: 99px; }
+.stage-total { font-size: 11px; color: var(--ink-3); margin-top: 10px; }
+
+/* ---------- 商城 ---------- */
+.reward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.reward {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 18px 16px; text-align: center; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.reward.locked { opacity: .72; }
+.rw-emoji { font-size: 34px; }
+.reward b { font-size: 14px; }
+.reward i { font-style: normal; font-size: 11px; color: var(--ink-3); line-height: 1.4; }
+.rw-cost { font-size: 12px; color: #a9762a; background: #fff6e9; padding: 3px 10px; border-radius: 99px; margin-top: 4px; }
+.reward .btn-do { margin-top: 8px; padding: 8px 20px; font-size: 12px; }
+
+/* ---------- 仪表盘 ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.stat {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 14px 12px; text-align: center; box-shadow: var(--shadow-sm);
+}
+.stat-ico { font-size: 20px; }
+.stat b { display: block; font-size: 22px; margin-top: 2px; }
+.stat b small { font-size: 10px; color: var(--ink-3); margin-left: 2px; font-weight: 400; }
+.stat i { font-style: normal; font-size: 11px; color: var(--ink-3); }
+.chart-card header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.chart-card header span { font-size: 11px; color: var(--ink-3); }
+.chart { display: flex; align-items: flex-end; gap: 6px; height: 170px; margin-top: 16px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.bar-col .bar-v {
+  width: 100%; background: #cfece5; border-radius: 8px 8px 4px 4px;
+  position: relative; min-height: 2px; transition: height .4s;
+}
+.bar-col.today .bar-v { background: linear-gradient(180deg, #59c9b6, #2f9d8c); }
+.bar-v em { font-style: normal; position: absolute; top: -16px; left: 0; right: 0; text-align: center; font-size: 9px; color: var(--ink-3); }
+.bar-col span { font-size: 9px; color: var(--ink-3); white-space: nowrap; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.data-card p, .form-card p { font-size: 12px; color: var(--ink-3); margin: 8px 0 12px; }
+.data-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- 设置 ---------- */
+.form-card { display: flex; flex-direction: column; gap: 12px; }
+.form-card label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.form-card input, .m-label input, .m-label select {
+  padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: #fbfdfc; font-size: 14px; outline: none;
+}
+.form-card input:focus, .m-label input:focus, .m-label select:focus { border-color: var(--teal); background: #fff; }
+.form-card .btn-do { align-self: flex-start; }
+
+/* ---------- 弹窗 ---------- */
+.mask {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(22, 44, 39, 0.32); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: fade .2s ease;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  width: min(100%, 520px); background: #fff; border-radius: 22px;
+  padding: 22px 22px 18px; box-shadow: 0 30px 80px rgba(15,40,35,.25);
+  animation: pop .22s ease;
+}
+@keyframes pop { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-head b { display: block; font-size: 17px; }
+.modal-head span { display: block; font-size: 12px; color: var(--ink-3); margin-top: 5px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.pin-input {
+  width: 100%; margin-top: 18px; padding: 14px; text-align: center;
+  font-size: 26px; letter-spacing: 12px; border-radius: 14px;
+  border: 1px solid var(--line); background: #fbfdfc; outline: none;
+}
+.pin-input:focus { border-color: var(--teal); }
+.shake { animation: shake .38s; border-color: var(--danger) !important; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.m-label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); margin-top: 14px; }
+
+/* 口算 */
+.quiz-modal { width: min(100%, 460px); text-align: center; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+.quiz-dots { display: flex; gap: 5px; }
+.quiz-dots i { width: 8px; height: 8px; border-radius: 50%; background: #e0ece7; }
+.quiz-dots i.ok { background: var(--teal); }
+.quiz-dots i.cur { background: var(--amber); }
+.quiz-q { font-size: 42px; font-weight: 700; margin: 26px 0 20px; letter-spacing: 2px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.quiz-opt {
+  padding: 18px 6px; font-size: 22px; border-radius: 14px;
+  background: #f5faf8; border: 1px solid var(--line); transition: all .15s;
+}
+.quiz-opt:hover { background: #ecf7f3; }
+.quiz-opt.right { background: #d8f3ea; border-color: #8ed9c6; color: var(--teal-deep); }
+.quiz-opt.wrong { background: #fdeceb; border-color: #f2b9b4; color: var(--danger); }
+.quiz-tip { font-size: 11px; color: var(--ink-3); margin-top: 14px; }
+.quiz-result { text-align: center; }
+.qr-emoji { font-size: 54px; }
+.quiz-result b { display: block; font-size: 20px; margin: 6px 0 4px; }
+.quiz-result p { font-size: 12px; color: var(--ink-3); margin: 0 0 10px; }
+.qr-star { font-size: 13px; color: #a9762a; background: #fff6e9; padding: 4px 12px; border-radius: 99px; }
+.quiz-result .btn-do { display: block; margin: 18px auto 0; }
+
+/* 字卡 */
+.char-modal { width: min(100%, 560px); }
+.char-grid { display: flex; gap: 12px; justify-content: center; margin: 18px 0 4px; flex-wrap: wrap; }
+.char-card {
+  background: #fbf8ff; border: 1px solid #e9e1fb; border-radius: 16px;
+  padding: 16px 22px; text-align: center; min-width: 110px;
+}
+.char-card:hover { background: #f6f1ff; }
+.char { display: block; font-size: 44px; line-height: 1.1; color: #4b3a86; }
+.pinyin { display: block; font-size: 12px; color: #8a7bb8; margin-top: 4px; }
+.word { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+/* ---------- toast / 彩带 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 16px);
+  background: rgba(28, 58, 52, .92); color: #fff; font-size: 13px;
+  padding: 10px 20px; border-radius: 99px; opacity: 0; pointer-events: none;
+  transition: all .25s ease; z-index: 80; max-width: 80vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.confetti span {
+  position: absolute; top: 42%;
+  animation: fly 1.4s ease-out forwards;
+}
+@keyframes fly {
+  0% { transform: translateY(0) scale(.6); opacity: 1; }
+  100% { transform: translateY(-160px) translateX(var(--dx, 0)) rotate(40deg) scale(1.1); opacity: 0; }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .app { flex-direction: column; }
+  .sidebar {
+    position: static; width: 100%; flex: none; height: auto;
+    padding: 10px 12px 0; gap: 6px;
+    border-right: 0; border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,.92);
+  }
+  .side-brand { padding: 2px 4px 6px; }
+  .nav { flex-direction: row; overflow-x: auto; gap: 6px; padding: 0 0 10px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-item { flex: 0 0 auto; padding: 8px 12px; font-size: 12px; border-radius: 99px; background: #f6faf8; }
+  .nav-item.active { box-shadow: none; }
+  .nav-ico { font-size: 14px; width: auto; }
+  .side-foot { display: none; }
+  .main { padding: 0 14px 30px; max-width: 100%; }
+  .topbar { display: none; }
+  .quick { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .chart { height: 140px; gap: 3px; }
+  .bar-col span { font-size: 8px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 16px 16px 14px; }
+  .hero-title { font-size: 19px; }
+  .task { padding: 12px 13px; }
+  .btn-do { padding: 9px 14px; }
+  .quiz-opts { grid-template-columns: repeat(2, 1fr); }
+  .quiz-q { font-size: 34px; margin: 18px 0 14px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .ph-ico { font-size: 24px; }
+  .reward-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .reward { padding: 14px 10px; }
+  .pet-text { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- v1.1 新增：提醒、小结、徽章、家长中心 ---------- */
+.notice {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: #fff8e8; border: 1px solid #f5e0b8; border-radius: var(--r-md);
+  padding: 12px 16px; font-size: 12px; color: #8a6a22;
+}
+.empty-chip { font-size: 11px; color: var(--ink-3); }
+.muted-note { font-size: 11px; color: var(--ink-3); }
+
+.weekly-card, .badge-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.weekly-card header, .badge-card header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.weekly-card header b, .badge-card header b { font-size: 14px; }
+.badge-card header span { font-size: 11px; color: var(--ink-3); }
+.weekly-text { font-size: 14px; line-height: 1.75; margin: 12px 0 6px; color: var(--ink); }
+.weekly-foot { font-size: 11px; color: var(--ink-3); }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.badge { border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; text-align: center; background: #fbfdfc; opacity: .6; }
+.badge.earned { opacity: 1; background: linear-gradient(160deg, #fffdf4, #f6fbf8); border-color: #f0e2b8; box-shadow: 0 6px 16px rgba(180,150,60,.08); }
+.badge-emoji { font-size: 24px; display: block; }
+.badge b { display: block; font-size: 12px; margin-top: 4px; }
+.badge i { font-style: normal; font-size: 10px; color: var(--ink-3); line-height: 1.4; display: block; margin-top: 2px; }
+
+.admin-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.admin-card header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.admin-card header b { font-size: 14px; }
+.admin-card header span { font-size: 11px; color: var(--ink-3); }
+.admin-group { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+.admin-group > b { font-size: 12px; color: var(--ink-2); }
+.admin-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 12px; flex-wrap: wrap; }
+.admin-row.off { opacity: .5; }
+.ar-name { flex: 1; min-width: 90px; }
+.ar-meta { color: var(--ink-3); font-size: 11px; }
+.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.admin-label { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); margin-top: 10px; }
+.admin-label select { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fbfdfc; font-size: 13px; }
+.chart .bar-v { min-height: 3px; }
+
+  </style>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="成长日记" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="sb-ico">🌱</span><div><b>成长日记</b><i>大班 · 每日打卡</i></div></div>
+      <nav id="nav" class="nav" aria-label="主导航"></nav>
+      <div class="side-foot">数据只存在本机<br /><span>换设备前记得导出备份</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <div class="view" id="view"></div>
+      <footer class="foot">成长日记 · 大班版 v1.1 · 离线可用，数据存本机浏览器</footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+/* 成长日记 · 大班版 —— 静态数据 */
+const APP_DATA = {
+  version: 1,
+
+  childDefaults: { name: "乐乐", className: "大班", avatar: "🐰" },
+
+  modules: [
+    {
+      id: "shizi", name: "识字启蒙", short: "识字", icon: "🔤", color: "#8b5cf6",
+      tip: "每天认 2 个新字，认过的不忘",
+      tasks: [
+        { id: "shizi-new", chip: "认新字", title: "认识 2 个新字", desc: "点开字卡，跟读一遍，再组个词", points: 8, food: 1, type: "check" },
+        { id: "shizi-review", chip: "复习旧字", title: "复习今天的旧字", desc: "按小闹钟提示，把到期的字读一遍", points: 5, food: 1, type: "check" }
+      ]
+    },
+    {
+      id: "huiben", name: "绘本阅读", short: "绘本", icon: "📚", color: "#0ea5e9",
+      tip: "睡前 15 分钟，你读他听，或者他讲你听",
+      tasks: [
+        { id: "read-together", chip: "亲子共读", title: "亲子共读 15 分钟", desc: "读完记一下书名和时长", points: 10, food: 2, type: "minutes", minutes: 15 },
+        { id: "read-tell", chip: "我来讲", title: "我来讲故事", desc: "用自己的话把故事讲一遍", points: 8, food: 1, type: "check" }
+      ]
+    },
+    {
+      id: "shuxue", name: "数学启蒙", short: "数学", icon: "🔢", color: "#f59e0b",
+      tip: "10 或 20 以内加减，答对越多星星越多",
+      tasks: [
+        { id: "math-quiz", chip: "口算 5 题", title: "口算闯关 5 题", desc: "口算 5 题，答对越多星星越多（范围可在家长中心调）", points: 10, food: 1, type: "quiz" },
+        { id: "math-shape", chip: "认图形", title: "认图形 · 比大小", desc: "找一找家里的圆形方形，比一比谁多", points: 8, food: 1, type: "check" }
+      ]
+    },
+    {
+      id: "yingyu", name: "英语磨耳朵", short: "英语", icon: "🎵", color: "#10b981",
+      tip: "不求记住，只求每天听一点",
+      tasks: [
+        { id: "en-listen", chip: "磨耳朵", title: "磨耳朵 10 分钟", desc: "儿歌、动画音频都可以", points: 8, food: 1, type: "minutes", minutes: 10 },
+        { id: "en-song", chip: "跟唱儿歌", title: "跟唱一首儿歌", desc: "跟着节奏唱，唱错也没关系", points: 10, food: 2, type: "check" }
+      ]
+    },
+    {
+      id: "yundong", name: "运动与护眼", short: "运动", icon: "🏃", color: "#0d9488",
+      tip: "晒够太阳，眼睛和身体都要长",
+      tasks: [
+        { id: "outdoor", chip: "户外 2 小时", title: "户外活动 2 小时", desc: "跑跳、骑车、玩沙子都算", points: 12, food: 2, type: "check" },
+        { id: "eye-2020", chip: "远眺", title: "20-20-20 远眺", desc: "看近处 20 分钟，望远处 20 秒", points: 5, food: 1, type: "check" },
+        { id: "ball", chip: "拍球跳绳", title: "拍球 / 跳绳", desc: "拍 20 下，或跳 20 个", points: 8, food: 1, type: "check" }
+      ]
+    },
+    {
+      id: "zili", name: "生活自理", short: "自理", icon: "🧦", color: "#ec4899",
+      tip: "自己的事情自己做，做不好也算练过",
+      tasks: [
+        { id: "self-dress", chip: "自己穿衣", title: "自己穿衣穿鞋", desc: "不催不帮，慢一点没关系", points: 8, food: 1, type: "check" },
+        { id: "self-tidy", chip: "收玩具", title: "收好自己的玩具", desc: "玩完归位，送玩具回家", points: 8, food: 1, type: "check" },
+        { id: "self-brush", chip: "早晚刷牙", title: "早晚刷牙", desc: "上上下下，里里外外", points: 10, food: 2, type: "check" }
+      ]
+    }
+  ],
+
+  petStages: [
+    { growth: 0, name: "蛋宝宝", emoji: "🥚", desc: "还在壳里打呼噜" },
+    { growth: 60, name: "破壳小鸡", emoji: "🐣", desc: "刚刚钻出蛋壳，站不稳" },
+    { growth: 160, name: "毛绒小鸭", emoji: "🐥", desc: "会跟着你走，嘎嘎叫" },
+    { growth: 350, name: "跳跳兔", emoji: "🐰", desc: "蹦蹦跳跳，爱吃胡萝卜" },
+    { growth: 700, name: "彩虹独角兽", emoji: "🦄", desc: "跑起来会留下彩虹" },
+    { growth: 1200, name: "星光守护者", emoji: "🌟", desc: "每天晚上替你看星星" }
+  ],
+
+  rewards: [
+    { id: "rw-sticker", title: "贴纸一张", cost: 20, emoji: "✨", desc: "挑一张最喜欢的贴纸" },
+    { id: "rw-snack", title: "小饼干一份", cost: 40, emoji: "🍪", desc: "下午茶加餐" },
+    { id: "rw-book", title: "自选绘本一本", cost: 80, emoji: "📖", desc: "书店里自己挑" },
+    { id: "rw-park", title: "公园玩半小时", cost: 120, emoji: "🌳", desc: "滑梯秋千随便玩" },
+    { id: "rw-parkday", title: "游乐场半日", cost: 200, emoji: "🎠", desc: "周末去游乐场" },
+    { id: "rw-mystery", title: "神秘礼物", cost: 300, emoji: "🎁", desc: "攒够了才告诉你是啥" }
+  ],
+
+  chars: [
+    { c: "天", p: "tiān", w: "天空" }, { c: "地", p: "dì", w: "大地" }, { c: "人", p: "rén", w: "大人" },
+    { c: "你", p: "nǐ", w: "你好" }, { c: "我", p: "wǒ", w: "我们" }, { c: "他", p: "tā", w: "他们" },
+    { c: "一", p: "yī", w: "一个" }, { c: "二", p: "èr", w: "二月" }, { c: "三", p: "sān", w: "三月" },
+    { c: "四", p: "sì", w: "四季" }, { c: "五", p: "wǔ", w: "五个" }, { c: "上", p: "shàng", w: "上面" },
+    { c: "下", p: "xià", w: "下面" }, { c: "口", p: "kǒu", w: "开口" }, { c: "耳", p: "ěr", w: "耳朵" },
+    { c: "目", p: "mù", w: "目光" }, { c: "手", p: "shǒu", w: "小手" }, { c: "足", p: "zú", w: "足球" },
+    { c: "站", p: "zhàn", w: "站好" }, { c: "坐", p: "zuò", w: "坐下" }, { c: "日", p: "rì", w: "日子" },
+    { c: "月", p: "yuè", w: "月亮" }, { c: "水", p: "shuǐ", w: "开水" }, { c: "火", p: "huǒ", w: "火苗" },
+    { c: "山", p: "shān", w: "高山" }, { c: "石", p: "shí", w: "石头" }, { c: "田", p: "tián", w: "田野" },
+    { c: "禾", p: "hé", w: "禾苗" }, { c: "对", p: "duì", w: "对错" }, { c: "云", p: "yún", w: "白云" },
+    { c: "雨", p: "yǔ", w: "下雨" }, { c: "风", p: "fēng", w: "大风" }, { c: "花", p: "huā", w: "花朵" },
+    { c: "鸟", p: "niǎo", w: "小鸟" }, { c: "虫", p: "chóng", w: "虫子" }, { c: "六", p: "liù", w: "六个" },
+    { c: "七", p: "qī", w: "七个" }, { c: "八", p: "bā", w: "八个" }, { c: "九", p: "jiǔ", w: "九个" },
+    { c: "十", p: "shí", w: "十个" }, { c: "爸", p: "bà", w: "爸爸" }, { c: "妈", p: "mā", w: "妈妈" },
+    { c: "马", p: "mǎ", w: "小马" }, { c: "土", p: "tǔ", w: "泥土" }, { c: "不", p: "bù", w: "不要" },
+    { c: "画", p: "huà", w: "画画" }, { c: "打", p: "dǎ", w: "打球" }, { c: "棋", p: "qí", w: "下棋" },
+    { c: "鸡", p: "jī", w: "小鸡" }, { c: "字", p: "zì", w: "写字" }, { c: "词", p: "cí", w: "词语" },
+    { c: "语", p: "yǔ", w: "语文" }, { c: "句", p: "jù", w: "句子" }, { c: "子", p: "zǐ", w: "儿子" },
+    { c: "桌", p: "zhuō", w: "桌子" }, { c: "纸", p: "zhǐ", w: "白纸" }, { c: "文", p: "wén", w: "语文" },
+    { c: "数", p: "shù", w: "数学" }, { c: "学", p: "xué", w: "学习" }, { c: "音", p: "yīn", w: "声音" },
+    { c: "乐", p: "yuè", w: "音乐" }, { c: "妹", p: "mèi", w: "妹妹" }, { c: "奶", p: "nǎi", w: "奶奶" },
+    { c: "白", p: "bái", w: "白云" }, { c: "皮", p: "pí", w: "果皮" }, { c: "小", p: "xiǎo", w: "小鸟" },
+    { c: "桥", p: "qiáo", w: "小桥" }, { c: "台", p: "tái", w: "台灯" }, { c: "雪", p: "xuě", w: "下雪" },
+    { c: "儿", p: "ér", w: "儿子" }, { c: "草", p: "cǎo", w: "小草" }, { c: "家", p: "jiā", w: "回家" },
+    { c: "是", p: "shì", w: "是的" }, { c: "车", p: "chē", w: "汽车" }, { c: "路", p: "lù", w: "走路" },
+    { c: "灯", p: "dēng", w: "台灯" }, { c: "走", p: "zǒu", w: "走路" }, { c: "秋", p: "qiū", w: "秋天" },
+    { c: "气", p: "qì", w: "天气" }, { c: "了", p: "le", w: "好了" }, { c: "树", p: "shù", w: "大树" },
+    { c: "叶", p: "yè", w: "树叶" }, { c: "片", p: "piàn", w: "一片" }, { c: "大", p: "dà", w: "大人" },
+    { c: "飞", p: "fēi", w: "飞机" }, { c: "会", p: "huì", w: "开会" }, { c: "个", p: "gè", w: "一个" },
+    { c: "的", p: "de", w: "好的" }, { c: "船", p: "chuán", w: "小船" }, { c: "两", p: "liǎng", w: "两个" },
+    { c: "头", p: "tóu", w: "石头" }, { c: "在", p: "zài", w: "在家" }, { c: "里", p: "lǐ", w: "里面" },
+    { c: "看", p: "kàn", w: "看见" }, { c: "见", p: "jiàn", w: "见到" }, { c: "闪", p: "shǎn", w: "闪闪" },
+    { c: "星", p: "xīng", w: "星星" }, { c: "江", p: "jiāng", w: "江水" }, { c: "南", p: "nán", w: "南方" },
+    { c: "可", p: "kě", w: "可以" },
+  ],
+
+  greet: {
+    morning: ["早上好，{name}！今天也要元气满满", "早安，{name}！先伸个懒腰吧"],
+    noon: ["中午好，{name}！吃饱了才有力气玩"],
+    afternoon: ["下午好，{name}！今天已经完成 {done} 项啦"],
+    evening: ["晚上好，{name}！灯下的坚持最温柔", "晚上好，{name}！今天辛苦了"],
+    night: ["夜深了，{name} 该睡觉啦，明天继续"]
+  }
+};
+
+  </script>
+  <script>
+/* 成长日记 · 大班版 v1.1 —— 主逻辑（零依赖，数据存 localStorage） */
+(function () {
+  "use strict";
+
+  const KEY = "growthDiaryKd_v1";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const pad = (n) => String(n).padStart(2, "0");
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+
+  let state = null;
+  let view = "home";
+  let parentUnlocked = false;
+
+  /* ---------------- 数据层 ---------------- */
+  function seed() {
+    const tasks = [];
+    APP_DATA.modules.forEach((m) => m.tasks.forEach((t) => tasks.push({ ...t, module: m.id, active: true })));
+    return {
+      version: 1,
+      child: { ...APP_DATA.childDefaults },
+      createdAt: dayKey(),
+      tasks,
+      checkins: [],
+      ledger: [],
+      pet: { growth: 0, fed: 0, feeds: [] },
+      books: [],
+      readingLogs: [],
+      rewards: APP_DATA.rewards.map((r) => ({ ...r, active: true })),
+      redemptions: [],
+      learn: {},
+      badges: {},
+      lastBackupAt: "",
+      settings: { pin: "1234", sound: true, quizMax: 10 }
+    };
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return seed();
+      const s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.tasks)) return seed();
+      return normalize(s);
+    } catch (e) {
+      console.warn("读取失败，使用初始数据", e);
+      return seed();
+    }
+  }
+
+  function normalize(s) {
+    const base = seed();
+    const out = { ...base, ...s };
+    out.child = { ...base.child, ...(s.child || {}) };
+    out.settings = { ...base.settings, ...(s.settings || {}) };
+    out.pet = { ...base.pet, ...(s.pet || {}) };
+    out.tasks = (Array.isArray(s.tasks) && s.tasks.length ? s.tasks : base.tasks).map((t) => ({ active: true, ...t }));
+    out.rewards = (Array.isArray(s.rewards) && s.rewards.length ? s.rewards : base.rewards).map((r) => ({ active: true, ...r }));
+    ["checkins", "ledger", "books", "readingLogs", "redemptions"].forEach((k) => {
+      out[k] = Array.isArray(s[k]) ? s[k] : base[k];
+    });
+    if (!out.pet.feeds) out.pet.feeds = [];
+    if (!out.learn || typeof out.learn !== "object") out.learn = {};
+    const pool = {}; Object.keys(out.learn).forEach((c) => { if (APP_DATA.chars.some((x) => x.c === c)) pool[c] = out.learn[c]; });
+    out.learn = pool;
+    if (!out.badges || typeof out.badges !== "object") out.badges = {};
+    if (!/^\d{4}$/.test(String(out.settings.pin))) out.settings.pin = "1234";
+    if (![10, 20].includes(Number(out.settings.quizMax))) out.settings.quizMax = 10;
+    return out;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      toast("保存失败：浏览器存储可能已满");
+    }
+  }
+
+  /* ---------------- 计算 ---------------- */
+  const moduleOf = (id) => APP_DATA.modules.find((m) => m.id === id);
+  const taskOf = (id) => state.tasks.find((t) => t.id === id);
+  const activeTasks = () => state.tasks.filter((t) => t.active !== false);
+
+  function checkedToday(taskId) {
+    const t = dayKey();
+    return state.checkins.some((c) => c.date === t && c.taskId === taskId);
+  }
+  function dayCheckins(date) {
+    return state.checkins.filter((c) => c.date === date);
+  }
+  function pointsTotal() {
+    return state.ledger.reduce((a, b) => a + (b.dPoints || 0), 0);
+  }
+  function foodTotal() {
+    return state.ledger.reduce((a, b) => a + (b.dFood || 0), 0);
+  }
+  function taskDoneInModule(mid, date = dayKey()) {
+    const tasks = activeTasks().filter((t) => t.module === mid);
+    const done = tasks.filter((t) => state.checkins.some((c) => c.date === date && c.taskId === t.id)).length;
+    return { done, total: tasks.length };
+  }
+  function todayAll() {
+    const tasks = activeTasks();
+    const done = tasks.filter((t) => checkedToday(t.id)).length;
+    return { done, total: tasks.length };
+  }
+  function streak() {
+    let n = 0;
+    let d = new Date();
+    if (!dayCheckins(dayKey(d)).length) d = addDays(d, -1);
+    while (dayCheckins(dayKey(d)).length) {
+      n += 1;
+      d = addDays(d, -1);
+      if (n > 400) break;
+    }
+    return n;
+  }
+  function stageOf(growth) {
+    let idx = 0;
+    APP_DATA.petStages.forEach((s, i) => { if (growth >= s.growth) idx = i; });
+    return idx;
+  }
+  function nextStage(idx) { return APP_DATA.petStages[idx + 1] || null; }
+  function charCount() { return Object.keys(state.learn).length; }
+
+  /* 徽章 */
+  const BADGES = [
+    { id: "streak3", name: "三日小火苗", emoji: "🔥", desc: "连续打卡 3 天", test: () => streak() >= 3 },
+    { id: "streak7", name: "一周不断", emoji: "🌈", desc: "连续打卡 7 天", test: () => streak() >= 7 },
+    { id: "streak14", name: "两周坚持", emoji: "🏅", desc: "连续打卡 14 天", test: () => streak() >= 14 },
+    { id: "streak30", name: "月度小铁人", emoji: "👑", desc: "连续打卡 30 天", test: () => streak() >= 30 },
+    { id: "char10", name: "识字小苗", emoji: "🌱", desc: "认识 10 个字", test: () => charCount() >= 10 },
+    { id: "char30", name: "识字小树", emoji: "🌳", desc: "认识 30 个字", test: () => charCount() >= 30 },
+    { id: "char60", name: "识字六十", emoji: "🌲", desc: "认识 60 个字", test: () => charCount() >= 60 },
+    { id: "charAll", name: "字库通关", emoji: "🏆", desc: "认完 100 个字库", test: () => charCount() >= APP_DATA.chars.length },
+    { id: "check30", name: "打卡三十", emoji: "✅", desc: "累计打卡 30 次", test: () => state.checkins.length >= 30 },
+    { id: "check100", name: "百次打卡", emoji: "💯", desc: "累计打卡 100 次", test: () => state.checkins.length >= 100 },
+    { id: "pet2", name: "第一次进化", emoji: "🐣", desc: "宠物进化到第二阶段", test: () => stageOf(state.pet.growth) >= 1 },
+    { id: "pet4", name: "独角兽骑士", emoji: "🦄", desc: "宠物进化到彩虹独角兽", test: () => stageOf(state.pet.growth) >= 4 },
+    { id: "pet6", name: "星光守护", emoji: "🌟", desc: "宠物进化到最高阶", test: () => stageOf(state.pet.growth) >= 5 }
+  ];
+
+  function checkBadges() {
+    const fresh = [];
+    BADGES.forEach((b) => {
+      if (!state.badges[b.id] && b.test()) {
+        state.badges[b.id] = Date.now();
+        fresh.push(b);
+      }
+    });
+    if (fresh.length) {
+      save();
+      const b = fresh[fresh.length - 1];
+      toast(`解锁徽章：${b.emoji} ${b.name}`);
+      confetti([b.emoji, "✨"]);
+    }
+  }
+
+  function weeklyStats() {
+    const from = dayKey(addDays(new Date(), -6));
+    const list = state.checkins.filter((c) => c.date >= from);
+    const points = list.reduce((a, b) => a + (b.points || 0), 0);
+    const mins = state.readingLogs.filter((r) => r.date >= from).reduce((a, b) => a + (b.minutes || 0), 0);
+    const chars = Object.values(state.learn).filter((x) => x.learnedAt >= from).length;
+    const byModule = {};
+    list.forEach((c) => { const t = taskOf(c.taskId); if (t) byModule[t.module] = (byModule[t.module] || 0) + 1; });
+    const top = Object.entries(byModule).sort((a, b) => b[1] - a[1])[0];
+    return { count: list.length, points, mins, chars, top: top ? moduleOf(top[0]) : null };
+  }
+
+  function backupAgeDays() {
+    return daysBetween(state.lastBackupAt || state.createdAt, dayKey());
+  }
+
+  /* ---------------- 交互动作 ---------------- */
+  function doCheckin(taskId, extra = {}) {
+    const task = taskOf(taskId);
+    if (!task || task.active === false) return false;
+    if (checkedToday(taskId)) { toast("今天已经打过卡啦，明天再来"); return false; }
+    let pts = task.points;
+    if (task.type === "quiz") pts = Math.round(task.points * (extra.score || 0) / 5);
+    const today = dayKey(), now = Date.now();
+    const check = { id: uid(), date: today, taskId, ts: now, points: pts, food: task.food, extra };
+    state.checkins.push(check);
+    state.ledger.push({ ts: now, kind: "checkin", dPoints: pts, dFood: task.food, ref: taskId });
+    if (task.type === "minutes" && task.module === "huiben") {
+      const logId = uid();
+      state.readingLogs.push({ id: logId, date: today, bookId: extra.bookId || null, minutes: Number(extra.minutes) || task.minutes || 15, title: extra.bookTitle || "绘本" });
+      extra.logId = logId;
+    }
+    save();
+    chime();
+    toast(`+${pts} 积分 · +${task.food} 口粮`);
+    confetti(["⭐", "✨", "🌟"]);
+    checkBadges();
+    return true;
+  }
+
+  function undo(taskId) {
+    const today = dayKey();
+    const c = state.checkins.find((x) => x.date === today && x.taskId === taskId);
+    if (!c) return;
+    state.checkins = state.checkins.filter((x) => x !== c);
+    state.ledger = state.ledger.filter((l) => !(l.kind === "checkin" && l.ref === taskId && l.ts === c.ts));
+    if (c.extra && c.extra.logId) {
+      state.readingLogs = state.readingLogs.filter((r) => r.id !== c.extra.logId);
+    }
+    save();
+    toast("已撤销，奖励已退回");
+  }
+
+  function feed(n) {
+    const food = Math.max(0, Math.floor(foodTotal()));
+    if (food <= 0) { toast("口粮不够啦，先去打卡攒一点"); return; }
+    n = n === "all" ? food : Math.min(n, food);
+    if (n <= 0) return;
+    const before = stageOf(state.pet.growth);
+    state.pet.growth += n;
+    state.pet.fed += n;
+    state.pet.feeds.push({ ts: Date.now(), n, growth: state.pet.growth });
+    state.ledger.push({ ts: Date.now(), kind: "feed", dPoints: 0, dFood: -n, ref: "pet" });
+    const after = stageOf(state.pet.growth);
+    save();
+    if (after > before) {
+      const st = APP_DATA.petStages[after];
+      toast(`进化啦！${st.emoji} ${st.name}`);
+      confetti(["🎉", "✨", "🌈", "⭐"]);
+      checkBadges();
+    } else {
+      toast(`喂了 ${n} 份，成长值 +${n}`);
+      chime();
+    }
+  }
+
+  function redeem(rewardId) {
+    const r = state.rewards.find((x) => x.id === rewardId);
+    if (!r || r.active === false) return;
+    if (pointsTotal() < r.cost) { toast("积分不够，再攒一攒"); return; }
+    state.redemptions.push({ id: uid(), rewardId, ts: Date.now(), cost: r.cost, status: "pending" });
+    state.ledger.push({ ts: Date.now(), kind: "redeem", dPoints: -r.cost, dFood: 0, ref: rewardId });
+    save();
+    toast(`已申请「${r.title}」，等爸爸妈妈核销`);
+    confetti(["🎁", "✨"]);
+  }
+
+  function fulfill(id) {
+    const rd = state.redemptions.find((x) => x.id === id);
+    if (!rd) return;
+    rd.status = "done";
+    rd.doneAt = Date.now();
+    save();
+    toast("已核销，记得兑现哦");
+  }
+
+  function cancelRedemption(id) {
+    const rd = state.redemptions.find((x) => x.id === id);
+    if (!rd || rd.status !== "pending") return;
+    rd.status = "canceled";
+    state.ledger.push({ ts: Date.now(), kind: "refund", dPoints: rd.cost, dFood: 0, ref: rd.id });
+    save();
+    toast("已取消，积分退回");
+  }
+
+  /* ---------------- 渲染：导航与外壳 ---------------- */
+  const NAV = [
+    { id: "home", label: "首页", icon: "🏠" },
+    { id: "shizi", label: "识字", icon: "🔤" },
+    { id: "huiben", label: "绘本", icon: "📚" },
+    { id: "shuxue", label: "数学", icon: "🔢" },
+    { id: "yingyu", label: "英语", icon: "🎵" },
+    { id: "yundong", label: "运动护眼", icon: "🏃" },
+    { id: "zili", label: "生活自理", icon: "🧦" },
+    { id: "pet", label: "宠物精灵", icon: "🐰" },
+    { id: "rewards", label: "奖励兑换", icon: "🎁" },
+    { id: "dashboard", label: "成长仪表盘", icon: "📊" },
+    { id: "parent", label: "家长中心", icon: "🔐" },
+    { id: "settings", label: "设置", icon: "⚙️" }
+  ];
+
+  function renderNav() {
+    $("#nav").innerHTML = NAV.map((n) =>
+      `<button class="nav-item ${view === n.id ? "active" : ""}" data-act="go" data-view="${n.id}">
+        <span class="nav-ico">${n.icon}</span><span class="nav-label">${n.label}</span>
+      </button>`).join("");
+  }
+
+  function renderPetBadge() {
+    const idx = stageOf(state.pet.growth);
+    const st = APP_DATA.petStages[idx];
+    return `<button class="pet-badge" data-act="go" data-view="pet">
+      <span class="pet-emoji">${st.emoji}</span>
+      <span class="pet-text"><b>${st.name}</b><i>Lv.${idx + 1}</i></span>
+    </button>`;
+  }
+
+  function render() {
+    renderNav();
+    $("#view").innerHTML = renderView();
+    $("#topbar").innerHTML = `
+      <div class="top-actions">${renderPetBadge()}<button class="ghost-btn" data-act="go" data-view="settings">⚙️</button></div>`;
+  }
+
+  function renderView() {
+    if (view === "home") return renderHome();
+    if (["shizi", "huiben", "shuxue", "yingyu", "yundong", "zili"].includes(view)) return renderModule(view);
+    if (view === "pet") return renderPet();
+    if (view === "rewards") return renderRewards();
+    if (view === "dashboard") return renderDashboard();
+    if (view === "parent") return renderParent();
+    if (view === "settings") return renderSettings();
+    return renderHome();
+  }
+
+  /* ---------------- 首页 ---------------- */
+  function greetText() {
+    const h = new Date().getHours();
+    const name = state.child.name;
+    let list = APP_DATA.greet.afternoon;
+    if (h < 6) list = APP_DATA.greet.night;
+    else if (h < 11) list = APP_DATA.greet.morning;
+    else if (h < 14) list = APP_DATA.greet.noon;
+    else if (h < 19) list = APP_DATA.greet.afternoon;
+    else if (h < 22) list = APP_DATA.greet.evening;
+    else list = APP_DATA.greet.night;
+    const p = todayAll();
+    const t = list[Math.floor(Math.random() * list.length)];
+    return t.replace("{name}", name).replace("{done}", p.done);
+  }
+
+  function renderHome() {
+    const p = todayAll();
+    const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
+    const idx = stageOf(state.pet.growth);
+    const st = APP_DATA.petStages[idx];
+    const s = streak();
+    const today = new Date();
+    const wd = "日一二三四五六"[today.getDay()];
+    const age = backupAgeDays();
+    const needBackup = state.checkins.length > 0 && age >= 7;
+
+    const cards = APP_DATA.modules.map((m) => {
+      const pr = taskDoneInModule(m.id);
+      const items = activeTasks().filter((t) => t.module === m.id).map((t) => {
+        const on = checkedToday(t.id);
+        return `<button class="chip ${on ? "on" : ""}" data-act="home-task" data-task="${t.id}">
+          <span class="chip-dot">${on ? "✓" : ""}</span>${esc(t.chip || t.title)}</button>`;
+      }).join("");
+      return `<article class="module-card" style="--mc:${m.color}">
+        <header class="mc-head">
+          <span class="mc-ico">${m.icon}</span>
+          <div class="mc-title"><b>${m.name}</b><i>${esc(m.tip)}</i></div>
+          <span class="mc-prog">${pr.done}/${pr.total}</span>
+        </header>
+        <div class="mc-chips">${items || `<span class="empty-chip">还没有任务，去家长中心加一个</span>`}</div>
+        <button class="mc-go" data-act="go" data-view="${m.id}">进入打卡 →</button>
+      </article>`;
+    }).join("");
+
+    return `
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-date">${today.getMonth() + 1}月${today.getDate()}日 周${wd}</span>
+        <div class="hero-chips">
+          <span class="pill">⭐ ${pointsTotal()} 积分</span>
+          <span class="pill">🍚 ${Math.max(0, Math.floor(foodTotal()))} 口粮</span>
+          <span class="pill">📖 ${state.books.filter(b => b.status === "done").length} 本已读</span>
+        </div>
+      </div>
+      <h1 class="hero-title">${esc(greetText())}</h1>
+      <div class="hero-bar">
+        <div class="bar"><span style="width:${pct}%"></span></div>
+        <span class="hero-prog">今日 ${p.done}/${p.total} 项 · ${pct}%</span>
+      </div>
+      <div class="hero-streak">🔥 连续打卡 ${s} 天${s >= 7 ? " · 了不起！" : ""}</div>
+    </section>
+
+    ${needBackup ? `<section class="notice">
+      <span>⚠️ 已经有 ${age} 天没有备份了，数据只在这一台设备上。</span>
+      <button class="btn-soft small" data-act="export">现在备份</button>
+    </section>` : ""}
+
+    <section class="grid">${cards}</section>
+
+    <section class="quick">
+      <button class="quick-card" data-act="go" data-view="pet">
+        <span class="q-ico">${st.emoji}</span>
+        <div><b>${st.name}</b><i>成长值 ${state.pet.growth}${nextStage(idx) ? " · 距下一阶 " + (nextStage(idx).growth - state.pet.growth) : " · 已满阶"}</i></div>
+        <span class="q-arrow">去投喂 →</span>
+      </button>
+      <button class="quick-card" data-act="go" data-view="rewards">
+        <span class="q-ico">🎁</span>
+        <div><b>奖励兑换</b><i>可用 ${pointsTotal()} 积分 · 待核销 ${state.redemptions.filter(r => r.status === "pending").length} 个</i></div>
+        <span class="q-arrow">逛商城 →</span>
+      </button>
+      <button class="quick-card" data-act="go" data-view="dashboard">
+        <span class="q-ico">📊</span>
+        <div><b>成长仪表盘</b><i>看看这半个月的努力</i></div>
+        <span class="q-arrow">查看 →</span>
+      </button>
+    </section>
+
+    <section class="howto">
+      <b>怎么玩</b>
+      <span>① 完成任务打开卡，得积分和口粮</span>
+      <span>② 口粮喂宠物，它会一步步进化</span>
+      <span>③ 积分去商城换奖励，爸爸妈妈核销</span>
+      <span>④ 打错了可以撤销，奖励自动退回</span>
+    </section>`;
+  }
+
+  /* ---------------- 模块页 ---------------- */
+  function renderModule(mid) {
+    const m = moduleOf(mid);
+    const pr = taskDoneInModule(mid);
+    const items = activeTasks().filter((t) => t.module === mid).map((t) => {
+      const on = checkedToday(t.id);
+      let action = `data-act="check" data-task="${t.id}"`;
+      let label = "打卡";
+      if (t.type === "quiz") { action = `data-act="quiz" data-task="${t.id}"`; label = on ? "已完成" : "开始答题"; }
+      if (t.id === "shizi-new") { action = `data-act="new-chars"`; label = on ? "已完成" : "打开字卡"; }
+      if (t.id === "shizi-review") { action = `data-act="review-chars"`; label = on ? "已完成" : "复习字卡"; }
+      if (t.type === "minutes") { action = `data-act="minutes" data-task="${t.id}"`; label = on ? "已完成" : "记录时长"; }
+      return `<article class="task ${on ? "done" : ""}">
+        <div class="task-main">
+          <b class="task-title">${esc(t.title)}</b>
+          <p class="task-desc">${esc(t.desc || "")}</p>
+          <div class="task-rewards"><span class="rw-p">⭐ +${t.points}</span><span class="rw-f">🍚 +${t.food}</span>${t.type === "minutes" ? `<span class="rw-t">⏱ ${t.minutes} 分钟</span>` : ""}</div>
+        </div>
+        <div class="task-side">
+          ${on ? `<button class="btn-undo" data-act="undo" data-task="${t.id}">撤销</button>` : `<button class="btn-do" ${action}>${label}</button>`}
+        </div>
+      </article>`;
+    }).join("");
+
+    const extra = mid === "huiben" ? renderShelf() : "";
+    const extra2 = mid === "shizi" ? renderCharPanel() : "";
+    const hidden = state.tasks.filter((t) => t.module === mid && t.active === false).length;
+
+    return `
+    <section class="page-head" style="--mc:${m.color}">
+      <div class="ph-ico">${m.icon}</div>
+      <div class="ph-text"><b>${m.name}</b><i>${esc(m.tip)}</i></div>
+      <div class="ph-right"><span class="ph-prog">${pr.done}/${pr.total}</span><span class="ph-streak">🔥 ${streak()} 天</span></div>
+    </section>
+    ${extra2}
+    <section class="tasks">${items || `<p class="empty">这个模块暂时没有任务，去「家长中心」加一个，或恢复默认任务。</p>`}</section>
+    ${hidden ? `<p class="muted-note">另有 ${hidden} 个任务已停用，可在家长中心恢复。</p>` : ""}
+    ${extra}
+    <button class="btn-add" data-act="add-task" data-module="${mid}">＋ 新增一个任务</button>`;
+  }
+
+  function renderCharPanel() {
+    const learned = charCount();
+    const todayDue = Object.values(state.learn).filter((x) => x.due <= dayKey()).length;
+    const total = APP_DATA.chars.length;
+    return `<section class="char-panel">
+      <div class="cp-stat"><b>${learned}</b><span>已认识</span></div>
+      <div class="cp-stat"><b>${todayDue}</b><span>今天要复习</span></div>
+      <div class="cp-stat"><b>${total}</b><span>字库总数</span></div>
+      <button class="btn-soft" data-act="learn">打开字卡</button>
+    </section>`;
+  }
+
+  function renderShelf() {
+    const books = state.books;
+    const done = books.filter((b) => b.status === "done").length;
+    const reading = books.filter((b) => b.status === "reading").length;
+    const logs = state.readingLogs.slice(-5).reverse();
+    const mins = state.readingLogs.reduce((a, b) => a + (b.minutes || 0), 0);
+    return `<section class="shelf">
+      <header class="shelf-head"><b>📚 我的书架</b><span>已读完 ${done} 本 · 在读 ${reading} 本 · 累计 ${mins} 分钟</span>
+        <button class="btn-soft small" data-act="add-book">＋ 添加绘本</button></header>
+      ${books.length ? `<div class="book-grid">${books.map((b) => `
+        <div class="book">
+          <div class="book-cover" style="--bc:${b.color || "#7dd3fc"}">${b.emoji || "📖"}</div>
+          <b>${esc(b.title)}</b>
+          <span class="book-status ${b.status}">${b.status === "done" ? "已读完" : "在读"}</span>
+          ${b.status === "reading" ? `<button class="btn-tiny" data-act="finish-book" data-id="${b.id}">标记读完</button>` : ""}
+        </div>`).join("")}</div>` : `<p class="empty">还没有绘本，点「添加绘本」把孩子最近爱看的书记进来。</p>`}
+      ${logs.length ? `<div class="logs"><b>阅读记录</b>${logs.map((l) => `<div class="log-row"><span>${esc(l.title || "绘本")}</span><i>${l.minutes} 分钟</i><em>${l.date.slice(5)}</em></div>`).join("")}</div>` : ""}
+    </section>`;
+  }
+
+  /* ---------------- 宠物 ---------------- */
+  function renderPet() {
+    const idx = stageOf(state.pet.growth);
+    const st = APP_DATA.petStages[idx];
+    const nx = nextStage(idx);
+    const food = Math.max(0, Math.floor(foodTotal()));
+    const pct = nx ? Math.min(100, Math.round(((state.pet.growth - st.growth) / (nx.growth - st.growth)) * 100)) : 100;
+    const feeds = state.pet.feeds.slice(-8).reverse();
+    return `
+    <section class="page-head" style="--mc:#f472b6">
+      <div class="ph-ico">🐾</div>
+      <div class="ph-text"><b>我的宠物精灵</b><i>口粮投喂 · 六阶段成长 · 陪你一起长大</i></div>
+      <div class="ph-right"><span class="ph-prog">🍚 ${food}</span><span class="ph-streak">成长值 ${state.pet.growth}</span></div>
+    </section>
+
+    <section class="pet-hero">
+      <div class="pet-stage ${idx >= 4 ? "shiny" : ""}">${st.emoji}</div>
+      <h2>${st.name} <small>Lv.${idx + 1}</small></h2>
+      <p class="pet-desc">${st.desc}</p>
+      <div class="grow-bar"><span style="width:${pct}%"></span></div>
+      <div class="grow-meta">成长值 ${state.pet.growth} ${nx ? `· 下一阶段 ${nx.growth}（还差 ${nx.growth - state.pet.growth}）` : "· 已是最高阶段"}</div>
+      <div class="feed-row">
+        <button class="feed-btn" data-act="feed" data-n="1">投喂 ×1</button>
+        <button class="feed-btn" data-act="feed" data-n="5">投喂 ×5</button>
+        <button class="feed-btn" data-act="feed" data-n="10">投喂 ×10</button>
+        <button class="feed-btn all" data-act="feed" data-n="all" ${food ? "" : "disabled"}>全部投喂（${food}）</button>
+      </div>
+      <p class="feed-note">每 1 份口粮 = 1 点成长值，口粮来自每日打卡</p>
+    </section>
+
+    <section class="stage-gallery">
+      <b>成长图谱</b>
+      <div class="stage-grid">
+        ${APP_DATA.petStages.map((s, i) => `<div class="stage ${i === idx ? "cur" : ""} ${i < idx ? "past" : ""}">
+          <span class="stage-emoji">${s.emoji}</span>
+          <b>${s.name}</b><i>${s.growth} 成长值</i>
+          ${i === idx ? `<em>当前</em>` : ""}
+        </div>`).join("")}
+      </div>
+      <p class="stage-total">累计投喂 ${state.pet.fed} 份口粮</p>
+    </section>
+
+    <section class="feed-log">
+      <b>投喂记录（可追溯）</b>
+      ${feeds.length ? feeds.map((f) => `<div class="log-row"><span>投喂 ×${f.n}</span><i>成长值 +${f.n}</i><em>${new Date(f.ts).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })}</em></div>`).join("") : `<p class="empty">还没有投喂记录，先攒口粮吧。</p>`}
+    </section>`;
+  }
+
+  /* ---------------- 兑换 ---------------- */
+  function renderRewards() {
+    const pts = pointsTotal();
+    const list = state.rewards.filter((r) => r.active !== false);
+    const pending = state.redemptions.filter((r) => r.status !== "canceled");
+    return `
+    <section class="page-head" style="--mc:#f97316">
+      <div class="ph-ico">🎁</div>
+      <div class="ph-text"><b>奖励兑换商城</b><i>用积分换小奖励 · 爸爸妈妈核销</i></div>
+      <div class="ph-right"><span class="ph-prog">⭐ ${pts}</span><span class="ph-streak">可换 ${list.filter(r => r.cost <= pts).length} 个</span></div>
+    </section>
+    <section class="reward-grid">
+      ${list.map((r) => `<article class="reward ${pts < r.cost ? "locked" : ""}">
+        <span class="rw-emoji">${r.emoji}</span>
+        <b>${esc(r.title)}</b><i>${esc(r.desc || "")}</i>
+        <span class="rw-cost">⭐ ${r.cost} 积分</span>
+        <button class="btn-do" data-act="redeem" data-id="${r.id}" ${pts < r.cost ? "disabled" : ""}>${pts < r.cost ? "积分不足" : "兑换"}</button>
+      </article>`).join("")}
+    </section>
+    <section class="redeem-log">
+      <b>兑换台账</b>
+      ${pending.length ? pending.map((p) => {
+        const r = state.rewards.find((x) => x.id === p.rewardId) || { title: "奖励", emoji: "🎁" };
+        return `<div class="log-row wide">
+          <span>${r.emoji} ${esc(r.title)}</span>
+          <i>${new Date(p.ts).toLocaleDateString("zh-CN")} · 消耗 ${p.cost} 积分</i>
+          <em class="tag ${p.status}">${p.status === "pending" ? "待核销" : "已完成"}</em>
+          ${p.status === "pending" ? `<button class="btn-tiny" data-act="fulfill" data-id="${p.id}">核销</button><button class="btn-tiny ghost" data-act="cancel-redemption" data-id="${p.id}">取消</button>` : ""}
+        </div>`;
+      }).join("") : `<p class="empty">还没有兑换记录。</p>`}
+    </section>`;
+  }
+
+  /* ---------------- 仪表盘 ---------------- */
+  function renderDashboard() {
+    const t = dayKey();
+    const days = [];
+    const total = activeTasks().length;
+    for (let i = 13; i >= 0; i--) {
+      const d = addDays(new Date(), -i);
+      const k = dayKey(d);
+      const done = dayCheckins(k).filter((c) => { const task = taskOf(c.taskId); return task && task.active !== false; }).length;
+      days.push({ k, label: `${d.getMonth() + 1}/${d.getDate()}`, pct: total ? Math.round((done / total) * 100) : 0 });
+    }
+    const mins = state.readingLogs.reduce((a, b) => a + (b.minutes || 0), 0);
+    const stats = [
+      { ico: "🔥", v: streak(), l: "连续打卡", u: "天" },
+      { ico: "⭐", v: pointsTotal(), l: "累计积分", u: "" },
+      { ico: "✅", v: state.checkins.length, l: "累计打卡", u: "次" },
+      { ico: "📖", v: mins, l: "累计阅读", u: "分钟" },
+      { ico: "🍚", v: state.pet.fed, l: "累计投喂", u: "份" },
+      { ico: "🐾", v: state.pet.growth, l: "宠物成长值", u: "" }
+    ];
+    const petLogs = state.pet.feeds.slice().reverse().slice(0, 4);
+    const rds = state.redemptions.filter(r => r.status !== "canceled").slice().reverse().slice(0, 4);
+    const w = weeklyStats();
+    const wtext = `这 7 天，${state.child.name} 打卡 ${w.count} 次，得了 ${w.points} 颗星，读了 ${w.mins} 分钟书，新认识 ${w.chars} 个字。${w.top ? "最勤快的是「" + w.top.name + "」。" : ""}`;
+    const earned = BADGES.filter((b) => state.badges[b.id]);
+
+    return `
+    <section class="page-head" style="--mc:#34b3a0">
+      <div class="ph-ico">📊</div>
+      <div class="ph-text"><b>成长仪表盘</b><i>自动汇总每一天的努力，进步看得见</i></div>
+      <div class="ph-right"><span class="ph-prog">开学第 ${Math.max(1, daysBetween(state.createdAt, t) + 1)} 天</span></div>
+    </section>
+    <section class="stat-grid">
+      ${stats.map((s) => `<div class="stat"><span class="stat-ico">${s.ico}</span><b>${s.v}<small>${s.u}</small></b><i>${s.l}</i></div>`).join("")}
+    </section>
+    <section class="chart-card">
+      <header><b>每日完成率（近 14 天）</b><span>柱子越高代表当天完成得越满</span></header>
+      <div class="chart">
+        ${days.map((d) => `<div class="bar-col ${d.k === t ? "today" : ""}"><div class="bar-v" style="height:${d.pct}%"><em>${d.pct}%</em></div><span>${d.label}</span></div>`).join("")}
+      </div>
+    </section>
+    <section class="weekly-card">
+      <header><b>🗓 本周小结</b><button class="btn-soft small" data-act="copy-weekly">复制这段话</button></header>
+      <p class="weekly-text" id="weekly-text">${esc(wtext)}</p>
+      <span class="weekly-foot">${w.count === 0 ? "这周还没有打卡，从今天开始吧。" : "已自动写入，可复制发给家人"}</span>
+    </section>
+    <section class="badge-card">
+      <header><b>🏅 成就墙</b><span>已解锁 ${earned.length}/${BADGES.length}</span></header>
+      <div class="badge-grid">
+        ${BADGES.map((b) => `<div class="badge ${state.badges[b.id] ? "earned" : ""}">
+          <span class="badge-emoji">${state.badges[b.id] ? b.emoji : "🔒"}</span>
+          <b>${b.name}</b><i>${b.desc}</i>
+        </div>`).join("")}
+      </div>
+    </section>
+    <section class="two-col">
+      <div class="mini-card"><b>🐾 宠物成长记录</b>
+        ${petLogs.length ? petLogs.map((f) => `<div class="log-row"><span>投喂 ×${f.n}</span><i>成长值 +${f.n}</i><em>${new Date(f.ts).toLocaleDateString("zh-CN")}</em></div>`).join("") : `<p class="empty">暂无记录</p>`}
+      </div>
+      <div class="mini-card"><b>🎁 兑换台账</b>
+        ${rds.length ? rds.map((p) => { const r = state.rewards.find(x => x.id === p.rewardId) || { title: "奖励" }; return `<div class="log-row"><span>${esc(r.title)}</span><i>${p.cost} 积分</i><em>${p.status === "pending" ? "待核销" : "已完成"}</em></div>`; }).join("") : `<p class="empty">暂无记录</p>`}
+      </div>
+    </section>
+    <section class="data-card">
+      <b>数据管理</b>
+      <p>上次备份：${state.lastBackupAt ? state.lastBackupAt + `（${backupAgeDays()} 天前）` : "还没有备份过"}。所有数据保存在这台设备的浏览器里，换设备、清缓存之前先导出。</p>
+      <div class="data-row">
+        <button class="btn-soft" data-act="export">导出备份</button>
+        <button class="btn-soft" data-act="import">导入备份</button>
+        <button class="btn-soft danger" data-act="reset">重置全部数据</button>
+      </div>
+    </section>`;
+  }
+
+  /* ---------------- 家长中心 ---------------- */
+  function renderParent() {
+    const qmax = state.settings.quizMax;
+    const taskGroups = APP_DATA.modules.map((m) => {
+      const lis = state.tasks.filter((t) => t.module === m.id).map((t) => `
+        <div class="admin-row ${t.active === false ? "off" : ""}">
+          <span class="ar-name">${esc(t.title)}</span>
+          <span class="ar-meta">⭐${t.points} · 🍚${t.food} · ${t.type === "quiz" ? "口算" : t.type === "minutes" ? t.minutes + "分钟" : "打卡"}</span>
+          <button class="btn-tiny" data-act="edit-task" data-task="${t.id}">编辑</button>
+          <button class="btn-tiny" data-act="toggle-task" data-task="${t.id}">${t.active === false ? "启用" : "停用"}</button>
+          ${String(t.id).startsWith("custom-") ? `<button class="btn-tiny ghost" data-act="del-task" data-task="${t.id}">删除</button>` : ""}
+        </div>`).join("");
+      return `<div class="admin-group"><b>${m.icon} ${m.name}</b>${lis || `<p class="empty">无任务</p>`}</div>`;
+    }).join("");
+
+    const rwRows = state.rewards.map((r) => `
+      <div class="admin-row ${r.active === false ? "off" : ""}">
+        <span class="ar-name">${r.emoji} ${esc(r.title)}</span>
+        <span class="ar-meta">⭐${r.cost}</span>
+        <button class="btn-tiny" data-act="edit-reward" data-id="${r.id}">编辑</button>
+        <button class="btn-tiny" data-act="toggle-reward" data-id="${r.id}">${r.active === false ? "上架" : "下架"}</button>
+      </div>`).join("");
+
+    return `
+    <section class="page-head" style="--mc:#64748b">
+      <div class="ph-ico">🔐</div>
+      <div class="ph-text"><b>家长中心</b><i>改任务、改奖品、调口算范围、管数据</i></div>
+      <div class="ph-right"><span class="ph-prog">${parentUnlocked ? "已解锁" : "需要密码"}</span></div>
+    </section>
+
+    <section class="admin-card">
+      <header><b>任务管理</b><span>停用后孩子端不再显示，历史打卡不受影响</span></header>
+      ${taskGroups}
+      <div class="admin-actions">
+        <button class="btn-soft" data-act="restore-tasks">恢复默认任务</button>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <header><b>奖品管理</b><span>积分由你定，兑换后要你核销</span></header>
+      ${rwRows}
+      <div class="admin-actions">
+        <button class="btn-soft" data-act="add-reward">＋ 新增奖品</button>
+        <button class="btn-soft" data-act="restore-rewards">恢复默认奖品</button>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <header><b>偏好</b></header>
+      <label class="admin-label">口算范围
+        <select id="set-quizmax">
+          <option value="10" ${qmax === 10 ? "selected" : ""}>10 以内加减</option>
+          <option value="20" ${qmax === 20 ? "selected" : ""}>20 以内加减</option>
+        </select>
+      </label>
+      <label class="admin-label">打卡音效
+        <select id="set-sound">
+          <option value="1" ${state.settings.sound ? "selected" : ""}>开</option>
+          <option value="0" ${!state.settings.sound ? "selected" : ""}>关</option>
+        </select>
+      </label>
+      <div class="admin-actions"><button class="btn-do" data-act="save-parent-settings">保存偏好</button></div>
+    </section>
+
+    <section class="admin-card">
+      <header><b>数据</b><span>上次备份：${state.lastBackupAt || "从未"}</span></header>
+      <div class="data-row">
+        <button class="btn-soft" data-act="export">导出备份</button>
+        <button class="btn-soft" data-act="import">导入备份</button>
+        <button class="btn-soft danger" data-act="reset">重置全部数据</button>
+      </div>
+    </section>`;
+  }
+
+  /* ---------------- 设置 ---------------- */
+  function renderSettings() {
+    return `
+    <section class="page-head" style="--mc:#64748b">
+      <div class="ph-ico">⚙️</div>
+      <div class="ph-text"><b>设置</b><i>改名字、改密码、管数据</i></div>
+    </section>
+    <section class="form-card">
+      <label>小朋友的名字<input id="set-name" value="${esc(state.child.name)}" maxlength="8" /></label>
+      <label>班级<input id="set-class" value="${esc(state.child.className)}" maxlength="8" /></label>
+      <label>头像（一个表情）<input id="set-avatar" value="${esc(state.child.avatar || "🐰")}" maxlength="4" /></label>
+      <label>家长密码（4 位数字）<input id="set-pin" value="${esc(state.settings.pin)}" maxlength="4" inputmode="numeric" /></label>
+      <button class="btn-do" data-act="save-settings">保存</button>
+    </section>
+    <section class="form-card">
+      <b>数据</b>
+      <p>当前：${state.checkins.length} 条打卡 · ${activeTasks().length} 个启用任务 · 创建于 ${state.createdAt}</p>
+      <div class="data-row">
+        <button class="btn-soft" data-act="export">导出备份</button>
+        <button class="btn-soft" data-act="import">导入备份</button>
+        <button class="btn-soft danger" data-act="reset">重置</button>
+      </div>
+    </section>`;
+  }
+
+  /* ---------------- 弹窗 ---------------- */
+  function openModal(html, cls = "") {
+    $("#modal-root").innerHTML = `<div class="mask"><div class="modal ${cls}">${html}</div></div>`;
+    $("#modal-root .mask").addEventListener("click", (e) => { if (e.target.classList.contains("mask")) closeModal(); });
+  }
+  function closeModal() { $("#modal-root").innerHTML = ""; }
+
+  function askPin(onOk) {
+    openModal(`<div class="modal-head"><b>请家长输入密码</b><span>默认 1234，可在设置里修改</span></div>
+      <input id="pin-input" class="pin-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="pin-ok">确定</button></div>`);
+    const input = $("#pin-input");
+    setTimeout(() => input.focus(), 50);
+    const submit = () => {
+      if (input.value === state.settings.pin) { closeModal(); onOk(); }
+      else { input.value = ""; input.classList.add("shake"); setTimeout(() => input.classList.remove("shake"), 400); }
+    };
+    $("#pin-ok").addEventListener("click", submit);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+  }
+
+  function minutesModal(taskId) {
+    const t = taskOf(taskId);
+    const books = state.books.filter((b) => b.status !== "done");
+    openModal(`<div class="modal-head"><b>${esc(t.title)}</b><span>读完记一下，星星按打卡规则给</span></div>
+      <label class="m-label">读了多少分钟<input id="m-min" type="number" min="1" max="180" value="${t.minutes || 15}" /></label>
+      ${t.module === "huiben" ? `<label class="m-label">读的哪一本
+        <select id="m-book"><option value="">临时读的（不记书架）</option>
+        ${books.map((b) => `<option value="${b.id}">${esc(b.title)}</option>`).join("")}</select></label>` : ""}
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="m-ok">确认打卡</button></div>`);
+    $("#m-ok").addEventListener("click", () => {
+      const minutes = Number($("#m-min").value) || t.minutes || 15;
+      const bookId = $("#m-book") ? $("#m-book").value : null;
+      const book = bookId ? state.books.find((b) => b.id === bookId) : null;
+      const ok = doCheckin(taskId, { minutes, bookId, bookTitle: book ? book.title : "绘本" });
+      if (ok && book) { book.status = "done"; book.finishedAt = dayKey(); save(); }
+      closeModal(); render();
+    });
+  }
+
+  /* 口算 */
+  let quiz = null;
+  function startQuiz(taskId) {
+    const max = Number(state.settings.quizMax) || 10;
+    const qs = [];
+    for (let i = 0; i < 5; i++) {
+      const plus = Math.random() > 0.45;
+      if (plus) {
+        const a = Math.floor(Math.random() * (max - 1)) + 1;
+        const b = Math.floor(Math.random() * (max - a)) + 1;
+        qs.push({ text: `${a} + ${b}`, ans: a + b, opts: [] });
+      } else {
+        const a = Math.floor(Math.random() * (max - 1)) + 2;
+        const b = Math.floor(Math.random() * (a - 1)) + 1;
+        qs.push({ text: `${a} − ${b}`, ans: a - b, opts: [] });
+      }
+    }
+    qs.forEach((q) => {
+      const pool = [];
+      for (let v = 0; v <= max; v++) if (v !== q.ans) pool.push(v);
+      pool.sort(() => Math.random() - 0.5);
+      q.opts = [q.ans, ...pool.slice(0, 3)].sort((a, b) => a - b);
+    });
+    quiz = { qs, idx: 0, score: 0, taskId };
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const q = quiz.qs[quiz.idx];
+    openModal(`<div class="quiz-top"><span>第 ${quiz.idx + 1} / 5 题</span><div class="quiz-dots">${quiz.qs.map((x, i) => `<i class="${i < quiz.idx ? "ok" : i === quiz.idx ? "cur" : ""}"></i>`).join("")}</div></div>
+      <div class="quiz-q">${q.text} = ?</div>
+      <div class="quiz-opts">${q.opts.map((o) => `<button class="quiz-opt" data-ans="${o}">${o}</button>`).join("")}</div>
+      <p class="quiz-tip">点一个你觉得对的答案</p>`, "quiz-modal");
+    $$("#modal-root .quiz-opt").forEach((b) => b.addEventListener("click", () => {
+      const ok = Number(b.dataset.ans) === q.ans;
+      b.classList.add(ok ? "right" : "wrong");
+      if (ok) { quiz.score++; chime(); }
+      setTimeout(() => {
+        quiz.idx++;
+        if (quiz.idx < 5) renderQuiz();
+        else finishQuiz();
+      }, ok ? 450 : 800);
+    }, { once: true }));
+  }
+
+  function finishQuiz() {
+    const score = quiz.score;
+    const pts = score * 2;
+    openModal(`<div class="quiz-result">
+        <div class="qr-emoji">${score >= 4 ? "🎉" : score >= 2 ? "👍" : "🌱"}</div>
+        <b>答对 ${score} 题</b>
+        <p>${score >= 4 ? "太棒了，口算小达人！" : score >= 2 ? "不错，再练一练更快" : "没关系，下次一定行"}</p>
+        <span class="qr-star">⭐ +${pts} 积分 · 🍚 +1 口粮</span>
+        <button class="btn-do" id="qr-ok">收下星星</button>
+      </div>`, "quiz-modal");
+    $("#qr-ok").addEventListener("click", () => {
+      doCheckin(quiz.taskId, { score });
+      closeModal(); render();
+    });
+  }
+
+  /* 字卡 */
+  function openCharCards(mode) {
+    const all = APP_DATA.chars;
+    let list;
+    if (mode === "new") {
+      const un = all.filter((c) => !state.learn[c.c]);
+      list = un.slice(0, 2);
+      if (!list.length) list = all.filter((c) => state.learn[c.c] && state.learn[c.c].due <= dayKey()).slice(0, 2);
+    } else {
+      list = Object.keys(state.learn).filter((c) => state.learn[c].due <= dayKey())
+        .map((c) => all.find((x) => x.c === c)).filter(Boolean).slice(0, 6);
+      if (!list.length) list = all.filter((c) => state.learn[c.c]).slice(0, 4);
+    }
+    if (!list.length) { toast("这个字库已经认完啦，真厉害"); return; }
+    openModal(`<div class="modal-head"><b>${mode === "new" ? "今天的 2 个新字" : "到时间复习的字"}</b><span>点字听读音，读一遍再点「我记住了」</span></div>
+      <div class="char-grid">${list.map((c) => `<button class="char-card" data-c="${c.c}">
+        <span class="char">${c.c}</span><span class="pinyin">${c.p}</span><span class="word">${c.w}</span>
+      </button>`).join("")}</div>
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">先不认</button><button class="btn-do" id="char-ok">我记住了</button></div>`, "char-modal");
+    $$("#modal-root .char-card").forEach((b) => b.addEventListener("click", () => speak(b.dataset.c)));
+    $("#char-ok").addEventListener("click", () => {
+      const today = dayKey();
+      const intervals = [1, 2, 4, 7, 15];
+      list.forEach((c) => {
+        const prev = state.learn[c.c];
+        const step = prev ? Math.min(prev.step + 1, intervals.length - 1) : 0;
+        state.learn[c.c] = { step, learnedAt: prev ? prev.learnedAt : today, due: dayKey(addDays(new Date(), intervals[step])), times: (prev ? prev.times : 0) + 1 };
+      });
+      save();
+      if (mode === "new") doCheckin("shizi-new", { chars: list.map((c) => c.c) });
+      else doCheckin("shizi-review", { chars: list.map((c) => c.c) });
+      closeModal(); render();
+    });
+  }
+
+  function speak(text) {
+    try {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-CN";
+      u.rate = 0.85;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch (e) { /* 静默失败 */ }
+  }
+
+  /* 添加绘本 */
+  function addBookModal() {
+    const colors = ["#7dd3fc", "#fca5a5", "#fcd34d", "#a7f3d0", "#c4b5fd"];
+    openModal(`<div class="modal-head"><b>添加绘本</b><span>把孩子最近爱看的书记进来</span></div>
+      <label class="m-label">书名<input id="b-title" maxlength="20" placeholder="比如《好饿的毛毛虫》" /></label>
+      <label class="m-label">封面表情<select id="b-emoji"><option>📖</option><option>🐛</option><option>🌙</option><option>🚂</option><option>🦖</option><option>🌈</option><option>🐻</option><option>🍎</option></select></label>
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="b-ok">添加</button></div>`);
+    $("#b-ok").addEventListener("click", () => {
+      const title = $("#b-title").value.trim();
+      if (!title) { toast("先写个书名"); return; }
+      state.books.push({ id: uid(), title, emoji: $("#b-emoji").value, status: "reading", color: colors[Math.floor(Math.random() * colors.length)] });
+      save(); closeModal(); render(); toast("已加入书架");
+    });
+  }
+
+  /* 任务 / 奖品编辑 */
+  function addTaskModal(mid) {
+    openModal(`<div class="modal-head"><b>新增任务</b><span>只在「${esc(moduleOf(mid).name)}」里加</span></div>
+      <label class="m-label">任务名<input id="t-title" maxlength="20" placeholder="比如：自己整理书包" /></label>
+      <label class="m-label">奖励积分<input id="t-pts" type="number" min="1" max="30" value="8" /></label>
+      <label class="m-label">奖励口粮<input id="t-food" type="number" min="0" max="5" value="1" /></label>
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="t-ok">添加</button></div>`);
+    $("#t-ok").addEventListener("click", () => {
+      const title = $("#t-title").value.trim();
+      if (!title) { toast("先写个任务名"); return; }
+      state.tasks.push({ id: "custom-" + uid(), module: mid, title, desc: "自定义任务", points: Number($("#t-pts").value) || 8, food: Number($("#t-food").value) || 0, type: "check", active: true });
+      save(); closeModal(); render(); toast("已添加");
+    });
+  }
+
+  function editTaskModal(id) {
+    const t = taskOf(id);
+    if (!t) return;
+    openModal(`<div class="modal-head"><b>编辑任务</b><span>${esc(moduleOf(t.module).name)}</span></div>
+      <label class="m-label">任务名<input id="e-title" maxlength="20" value="${esc(t.title)}" /></label>
+      <label class="m-label">说明<input id="e-desc" maxlength="40" value="${esc(t.desc || "")}" /></label>
+      <label class="m-label">奖励积分<input id="e-pts" type="number" min="1" max="30" value="${t.points}" /></label>
+      <label class="m-label">奖励口粮<input id="e-food" type="number" min="0" max="5" value="${t.food}" /></label>
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="e-ok">保存</button></div>`);
+    $("#e-ok").addEventListener("click", () => {
+      t.title = $("#e-title").value.trim() || t.title;
+      t.desc = $("#e-desc").value.trim();
+      t.points = Number($("#e-pts").value) || t.points;
+      t.food = Number($("#e-food").value) || 0;
+      save(); closeModal(); render(); toast("任务已更新");
+    });
+  }
+
+  function editRewardModal(id) {
+    const r = state.rewards.find((x) => x.id === id);
+    if (!r) return;
+    openModal(`<div class="modal-head"><b>编辑奖品</b><span>积分越高，孩子要攒越久</span></div>
+      <label class="m-label">名称<input id="r-title" maxlength="16" value="${esc(r.title)}" /></label>
+      <label class="m-label">说明<input id="r-desc" maxlength="30" value="${esc(r.desc || "")}" /></label>
+      <label class="m-label">需要积分<input id="r-cost" type="number" min="1" max="2000" value="${r.cost}" /></label>
+      <label class="m-label">图标<select id="r-emoji">${["✨","🍪","📖","🌳","🎠","🎁","🍦","🎬","🐻","🎨"].map((e) => `<option ${e === r.emoji ? "selected" : ""}>${e}</option>`).join("")}</select></label>
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="r-ok">保存</button></div>`);
+    $("#r-ok").addEventListener("click", () => {
+      r.title = $("#r-title").value.trim() || r.title;
+      r.desc = $("#r-desc").value.trim();
+      r.cost = Number($("#r-cost").value) || r.cost;
+      r.emoji = $("#r-emoji").value;
+      save(); closeModal(); render(); toast("奖品已更新");
+    });
+  }
+
+  function addRewardModal() {
+    openModal(`<div class="modal-head"><b>新增奖品</b><span>孩子攒够积分就能换</span></div>
+      <label class="m-label">名称<input id="r-title" maxlength="16" placeholder="比如：周末去动物园" /></label>
+      <label class="m-label">说明<input id="r-desc" maxlength="30" placeholder="兑现方式" /></label>
+      <label class="m-label">需要积分<input id="r-cost" type="number" min="1" max="2000" value="100" /></label>
+      <label class="m-label">图标<select id="r-emoji"><option>✨</option><option>🍪</option><option>📖</option><option>🌳</option><option>🎠</option><option>🎁</option></select></label>
+      <div class="modal-foot"><button class="btn-soft" data-act="close-modal">取消</button><button class="btn-do" id="r-ok">添加</button></div>`);
+    $("#r-ok").addEventListener("click", () => {
+      const title = $("#r-title").value.trim();
+      if (!title) { toast("先写个名字"); return; }
+      state.rewards.push({ id: "rw-" + uid(), title, desc: $("#r-desc").value.trim(), cost: Number($("#r-cost").value) || 100, emoji: $("#r-emoji").value, active: true });
+      save(); closeModal(); render(); toast("已添加奖品");
+    });
+  }
+
+  /* ---------------- 备份 ---------------- */
+  function exportBackup() {
+    state.lastBackupAt = dayKey();
+    save();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `成长日记备份-${dayKey()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("备份已下载");
+    render();
+  }
+
+  function importBackup() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.addEventListener("change", () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!data || !Array.isArray(data.tasks) || !Array.isArray(data.checkins)) throw new Error("格式不对");
+          askPin(() => {
+            const keepPin = state.settings.pin;
+            state = normalize(data);
+            state.settings.pin = keepPin;
+            save(); render(); toast("导入成功");
+          });
+        } catch (e) {
+          toast("导入失败：文件不是有效的备份");
+        }
+      };
+      reader.readAsText(file);
+    });
+    input.click();
+  }
+
+  function resetAll() {
+    askPin(() => {
+      if (!confirm("确定清空全部数据？建议先导出备份。")) return;
+      state = seed(); save(); view = "home"; parentUnlocked = false; render(); toast("已重置");
+    });
+  }
+
+  /* ---------------- 提示与动效 ---------------- */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  let audioCtx = null;
+  function chime() {
+    if (!state.settings.sound) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = 660;
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 0.35);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function confetti(emojis) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = document.createElement("div");
+    box.className = "confetti";
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.textContent = emojis[i % emojis.length];
+      s.style.left = 45 + Math.random() * 10 + "%";
+      s.style.animationDelay = (Math.random() * 0.4) + "s";
+      s.style.fontSize = 16 + Math.random() * 16 + "px";
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 1600);
+  }
+
+  /* ---------------- 事件 ---------------- */
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+
+    if (act === "go") {
+      const target = btn.dataset.view;
+      if (target === "parent" && !parentUnlocked) {
+        askPin(() => { parentUnlocked = true; view = "parent"; render(); window.scrollTo({ top: 0 }); });
+        return;
+      }
+      view = target; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (act === "check") { if (doCheckin(btn.dataset.task)) render(); return; }
+    if (act === "undo") { undo(btn.dataset.task); render(); return; }
+    if (act === "quiz") { startQuiz(btn.dataset.task); return; }
+    if (act === "minutes") { minutesModal(btn.dataset.task); return; }
+    if (act === "new-chars") { openCharCards("new"); return; }
+    if (act === "review-chars") { openCharCards("review"); return; }
+    if (act === "home-task") {
+      const t = taskOf(btn.dataset.task);
+      if (!t) return;
+      if (checkedToday(t.id)) { undo(t.id); render(); return; }
+      if (t.type === "quiz") return startQuiz(t.id);
+      if (t.id === "shizi-new") return openCharCards("new");
+      if (t.id === "shizi-review") return openCharCards("review");
+      if (t.type === "minutes") return minutesModal(t.id);
+      if (doCheckin(t.id)) render();
+      return;
+    }
+    if (act === "feed") { feed(btn.dataset.n === "all" ? "all" : Number(btn.dataset.n)); render(); return; }
+    if (act === "redeem") { askPin(() => { redeem(btn.dataset.id); render(); }); return; }
+    if (act === "fulfill") { askPin(() => { fulfill(btn.dataset.id); render(); }); return; }
+    if (act === "cancel-redemption") { askPin(() => { cancelRedemption(btn.dataset.id); render(); }); return; }
+    if (act === "learn") { openCharCards("new"); return; }
+    if (act === "add-book") { addBookModal(); return; }
+    if (act === "finish-book") {
+      const b = state.books.find((x) => x.id === btn.dataset.id);
+      if (b) { b.status = "done"; b.finishedAt = dayKey(); save(); render(); toast("又读完一本！"); confetti(["📖", "✨"]); }
+      return;
+    }
+    if (act === "add-task") { addTaskModal(btn.dataset.module); return; }
+
+    /* 家长中心 */
+    if (act === "edit-task") { editTaskModal(btn.dataset.task); return; }
+    if (act === "toggle-task") {
+      const t = taskOf(btn.dataset.task);
+      if (t) { t.active = t.active === false; save(); render(); toast(t.active ? "已启用" : "已停用"); }
+      return;
+    }
+    if (act === "del-task") {
+      const t = taskOf(btn.dataset.task);
+      if (t && String(t.id).startsWith("custom-")) {
+        if (!confirm(`删除任务「${t.title}」？历史打卡记录会保留。`)) return;
+        state.tasks = state.tasks.filter((x) => x.id !== t.id);
+        save(); render(); toast("已删除");
+      }
+      return;
+    }
+    if (act === "edit-reward") { editRewardModal(btn.dataset.id); return; }
+    if (act === "toggle-reward") {
+      const r = state.rewards.find((x) => x.id === btn.dataset.id);
+      if (r) { r.active = r.active === false; save(); render(); toast(r.active ? "已上架" : "已下架"); }
+      return;
+    }
+    if (act === "add-reward") { addRewardModal(); return; }
+    if (act === "restore-tasks") {
+      if (!confirm("恢复默认任务？你新增和修改过的任务会被覆盖，打卡记录保留。")) return;
+      state.tasks = seed().tasks;
+      save(); render(); toast("已恢复默认任务");
+      return;
+    }
+    if (act === "restore-rewards") {
+      if (!confirm("恢复默认奖品？新增和修改过的奖品会被覆盖，兑换记录保留。")) return;
+      state.rewards = seed().rewards;
+      save(); render(); toast("已恢复默认奖品");
+      return;
+    }
+    if (act === "save-parent-settings") {
+      state.settings.quizMax = Number($("#set-quizmax").value) === 20 ? 20 : 10;
+      state.settings.sound = $("#set-sound").value === "1";
+      save(); render(); toast("偏好已保存");
+      return;
+    }
+    if (act === "copy-weekly") {
+      const text = $("#weekly-text") ? $("#weekly-text").textContent : "";
+      const done = () => toast("已复制，可以发到家庭群");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else fallbackCopy(text, done);
+      return;
+    }
+
+    if (act === "close-modal") { closeModal(); return; }
+    if (act === "export") { exportBackup(); return; }
+    if (act === "import") { importBackup(); return; }
+    if (act === "reset") { resetAll(); return; }
+    if (act === "save-settings") {
+      const name = $("#set-name").value.trim() || "小朋友";
+      const cls = $("#set-class").value.trim() || "大班";
+      const pin = $("#set-pin").value.trim();
+      if (!/^\d{4}$/.test(pin)) { toast("密码要 4 位数字"); return; }
+      state.child.name = name; state.child.className = cls; state.settings.pin = pin;
+      save(); render(); toast("已保存");
+      return;
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      done();
+    } catch (e) { toast("复制失败，可以手动选中文字"); }
+  }
+
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  /* ---------------- 启动 ---------------- */
+  state = load();
+  save();
+  render();
+})();
+
+  </script>
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {window.addEventListener("load", function () {navigator.serviceWorker.register("./sw.js").catch(function () {});});}</script>
+</body>
+</html>
